@@ -1,7 +1,3 @@
-## Configuration Options
-
-***
-
 The Watchtower config file (webroot\app\config\watchtower.php) is meant to give you control over which views to load and provide access to the varying parts of the package. The file itself contains some other miscellaneous options as well.
 
 * [Access Control](#access-control)
