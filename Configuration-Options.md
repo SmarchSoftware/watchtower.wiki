@@ -1,4 +1,4 @@
-The Watchtower config file (webroot\app\config\watchtower.php) is meant to give you control over which views to load and provide access to the varying parts of the package. The file itself contains some other miscellaneous options as well.
+The Watchtower config file (<yourwebroot>\config\watchtower.php) is meant to give you control over which views to load and provide access to the varying parts of the package. The file itself contains some other miscellaneous options as well.
 
 * [Access Control](#access-control)
 * [Views](#views)
@@ -9,26 +9,95 @@ The Watchtower config file (webroot\app\config\watchtower.php) is meant to give 
 
 ### Dashboard Links
 By editing the dashboard section of the config file you can change what links are presented to your admins. You can add more, change the order, colour and icons, or even remove them altogether. For more customization of the layout, you can also edit the view used for the dashboard. *(:scroll: config option : watchtower.views.layout.adminlinks)*
+
+By default the three sections that are available in Watchtower are shown with a link to each's index page and using some bootstrap theme-ing.
 ######Default Appearance
 ![Default Appearance](http://i.imgur.com/zYBjWsF.png)
-###### Custom Arrangement
+
+By modifying the order they appear in the array *(moving the permissions array from the end to the start of the 'dashboard' array)*, and changing their colour options *(permissions to warning, users to danger and roles to default)* we can get an entire different customized display for the dashboard.
+##### modified *config/watchtower.php*
+    'dashboard' => [
+	    'permissions' => [
+		    'name'  => "Permissions",
+		    'route' => 'watchtower.permission.index',
+		    'icon'  => 'fa fa-5x fa-key',
+		    'colour'=> 'warning'
+	    ],
+	    
+	    'users' => [
+		    'name'  => "Users",            
+		    'route' => 'watchtower.user.index',
+		    'icon'  => 'fa fa-user fa-5x',
+		    'colour'=> 'danger'
+	    ],
+	    
+	    'roles' => [
+		    'name'  => "Roles",
+		    'route' => 'watchtower.role.index',
+		    'icon'  => 'fa fa-users fa-5x',
+		    'colour'=> 'success'
+	    ]
+    ]
+###### Modified Dashboard Arrangement
 ![Default Appearance](http://i.imgur.com/6tTNfX8.png)
+
+> :bulb: **Tip** You can add as many of these dashboard shortcuts as you like just by adding them into the config file. The only caveat is that the 'route' option must be a named route within your application. From a command prompt: <kbd>php artisan route:list</kbd> will show you a list of all your routes with their names to make sure your desired one is available.
 
 ***
 
 ### Miscellaneous
-While most of these options are pretty self explanatory, here is a bit of info on them.
 
 **Site Title**
-If you don't like "Watchtower", you can rename it to whatever you like.
+This is the text that shows up where you see "Watchtower". If you don't like "Watchtower", you can rename it to whatever suits your needs.
 
 **Default Theme** : 
 Watchtower loads the css for whatever named bootstrap theme from https://www.bootstrapcdn.com/bootswatch/ so you can pick any of the many choices there. Or you can alter the master.layout and load them locally or not at all. Default is for **spacelab**. *(Flatly is also pretty cool for a material look.)*
+
+> :hand: **Note** There is a [View Composer](http://laravel.com/docs/5.1/views#view-composers) registered within the Watchtower Service Provider that sets both the site title and default theme.
+
+> :exclamation: **Optional** The [View Composer](http://laravel.com/docs/5.1/views#view-composers) also does a check to see if there is a "theme" property under the Auth::user() collection and uses the value from "theme" if one is defined. So if you wish to allow your users the ability to pick their own theme, you can do so. *(You would need to add a field to your users table called "theme" and then probably add a theme option to a profile page where they can choose from a list of available themes.)*
 
 ***
 
 ### Access Control
 
+Watchtower comes ready to go with pre-defined permissions to access all the different areas. Feel free to change them to match your needs, if you wish. The value for each permission can be a **permission slug** from Shinobi's permission table or a **boolean true/false** to globally enable/disable permission. However, the permissions in watchtower will return "false" for security if nothing else is supplied in a config file.
+> :hand: **Note** If you already have defined permissions for accessing the roles & permissions, you are free to change the options under ACL in the watchtower config file to match your environment.
+
+Watchtower permissions are stored under 'acl' and these are what Watchtower checks using Shinobi's can method before any of the admin functions are performed. The following is an example of the Role Index view where the user's permission to view the index page is checked before the list is shown.
+
+##### Example of access required to view the role index page (list of roles)
+
+    @if ( \Shinobi::can( config('watchtower.acl.role.index', false) ) )
+
+The permission "watchtower.acl.role.index" uses the 'show.role.index' slug that is available in the permission table within Shinobi. Note that a default **false** is applied if the requested permission is not found. This will prevent Watchtower from inadvertently giving access to any functions or views in your admin area. So with this permission in place, the only people that can view your 'role index page' would need to have this permission.
+
+##### original _config/watchtower.php_
+    'acl' => [
+	    ...
+    	'role' => [
+    	    'index' => 'show.role.index',
+	    ...
+
+However, if you were to change the "watchtower.acl.role.index" from 'show.role.index' to ***(bool) true*** everyone will have the ability to view that page. *(not recommended; for illustrative purposes only)*
+
+##### modified _config/watchtower.php_
+    'acl' => [
+	    ...
+    	'role' => [
+    	    'index' => (bool) true, //or just true (no apostrophes or quotes)
+    	...
+
 ***
 
 ### Views
+
+Much like the [Dashboard Links](#dashboard-links) and [Access Control](#access-control), the views that Watchtower uses can be controlled from the config file. So if you already have your own master layout or view partials that you want to use, simply tell Watchtower where to find them.
+
+For example, if you have a view you already use for your layout that you call in your other views as `"app.layout"` and wish to use it as your master layout for Watchtower, you would simply change 'watchtower::layouts.master' to 'app.layout'.
+
+       'views' => [
+            'layouts' => [
+                'master' => 'app.layout', // 'watchtower::layouts.master',
+
+If you don't have anything created yet or are happy with the ones provided you don't need to make any changes to this section.
