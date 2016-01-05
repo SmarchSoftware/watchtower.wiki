@@ -17,27 +17,27 @@
 
 ### Users
 
-If you have the `watchtower.acl.user.index` permission, you will be able to view the userindex list. By default pagination is set to 15 items. [[Watchtower Configuration|Configuration Options]] will allow you to change that value for users.
+If you have the `watchtower.acl.user.index` permission, you will be able to view the user index list. By default pagination is set to 15 items. [[Watchtower Configuration|Configuration Options]] will allow you to change that value for users.
 
-![]()
+![](http://i.imgur.com/EBFR1nn.png)
 
 ***
 
 ### Create User
 
-If you have the `watchtower.acl.user.create` permission, when you view the userindex list, you will see a large **"Add New User"** button above the list of users. 
-![]()
+If you have the `watchtower.acl.user.create` permission, when you view the user index list, you will see a large **"Add New User"** button above the list of users. 
+![](http://i.imgur.com/4qb6YJi.png)
 
 Clicking that button will bring you to a form to input your new user. All four fields are mandatory. 
-![]()
+![](http://i.imgur.com/SHOSEdJ.png)
 
 ***
 
 ### Show User
 
-If you have the `watchtower.acl.user.show` permission, when you view the userindex list, you will be able to click on the Name of the userand be brought to a page that will show you information about that user, with links to its associated roles or to edit the user.
+If you have the `watchtower.acl.user.show` permission, when you view the user index list, you will be able to click on the Name of the user and be brought to a page that will show you information about that user, with links to its associated roles or to edit the user.
 
-![]()
+![](http://i.imgur.com/otKcFpn.png)
 
 > :hand: **NOTE** Clicking on the "Roles" link at the bottom of the form, will bring you to the [Sync](#user-role-sync) page so you can view and/or modify the roles associated with the user.
 
@@ -45,24 +45,24 @@ If you have the `watchtower.acl.user.show` permission, when you view the userind
 
 ### Edit User
 
-If you have the `watchtower.acl.user.edit` permission, when you view the userindex list, you will see an "Update" button for each user. _(in the following image, the button is coloured grey and is the middle button in the group of buttons)_
+If you have the `watchtower.acl.user.edit` permission, when you view the user index list, you will see an "Update" button for each user. _(in the following image, the button is coloured grey and is the middle button in the group of buttons)_
 
-![]()
+![](http://i.imgur.com/YvOAD9C.png)
 
 Clicking that button will take you to the form to edit the properties of the user.  
 
-![]()
+![](http://i.imgur.com/PIioxb6.png)
 
 ***
 
 ### Destroy User
 If you have the `watchtower.acl.user.destroy` permission, when you view the userindex list, you will see a "Delete" button for each user. _(in the following image, the button is coloured red and is the last in the group of buttons)_
 
-![]()
+![](http://i.imgur.com/YvOAD9C.png)
 
 If you click that button, you will need to confirm that you want to delete the user.
 
-![]()
+![](http://i.imgur.com/7hMVEZv.png)
 
 > :hand: **NOTE** If you confirm and delete the user, it is gone. There is no going back.
 
@@ -97,12 +97,8 @@ Check off the boxes as appropriate and then click the Update button to modify a 
 
 ### User Search
 
-If you have the `watchtower.acl.user.search` permission, when you view the userindex list, you will see a search box directly below the title with a count of how many records were found.
+If you have the `watchtower.acl.user.search` permission, when you view the user index list, you will see a search box directly below the title with a count of how many records were found. It will also list any filter used and, if you have performed a search, a link to clear the filter.
 
-![]()
-
-It will also list any filter used and, if you have performed a search, a link to clear the filter.
-
-![]()
+![](http://i.imgur.com/nd8AP8u.png)
 
 > :hand: **Note** Searching is not a complicated intensive affair, this is a simple lookup box. This is not a super-duper google style search box. It is a simple string match against the name field.
