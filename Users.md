@@ -1,5 +1,11 @@
+* [Users](#users)
+* [Create](#create-user)
+* [Show](#show-user)
+* [Edit](#edit-user)
+* [Destroy](#destroy-user)
 * [User Matrix](#user-matrix)
 * [User Role Sync](#user-role-sync)
+* [Search](#user-search)
 
 > :hand: **Note** About the Users Admin Pages
 > ***
@@ -7,7 +13,62 @@
 
 >As your app grows and takes shape you will probably have your own users page later with many more fields to manage. At that point you can change the :scroll: [Watchtower Dashboard Configuration Options](https://github.com/SmarchSoftware/watchtower/wiki/Configuration-Options) to point the link to your own users admin pages. However you are not required to do so, you can modify the views provided with Watchtower if you prefer to continue using the views provided.
 
-## User Matrix
+***
+
+### Users
+
+If you have the `watchtower.acl.user.index` permission, you will be able to view the userindex list. By default pagination is set to 15 items. [[Watchtower Configuration|Configuration Options]] will allow you to change that value for users.
+
+![]()
+
+***
+
+### Create User
+
+If you have the `watchtower.acl.user.create` permission, when you view the userindex list, you will see a large **"Add New User"** button above the list of users. 
+![]()
+
+Clicking that button will bring you to a form to input your new user. All four fields are mandatory. 
+![]()
+
+***
+
+### Show User
+
+If you have the `watchtower.acl.user.show` permission, when you view the userindex list, you will be able to click on the Name of the userand be brought to a page that will show you information about that user, with links to its associated roles or to edit the user.
+
+![]()
+
+> :hand: **NOTE** Clicking on the "Roles" link at the bottom of the form, will bring you to the [Sync](#user-role-sync) page so you can view and/or modify the roles associated with the user.
+
+***
+
+### Edit User
+
+If you have the `watchtower.acl.user.edit` permission, when you view the userindex list, you will see an "Update" button for each user. _(in the following image, the button is coloured grey and is the middle button in the group of buttons)_
+
+![]()
+
+Clicking that button will take you to the form to edit the properties of the user.  
+
+![]()
+
+***
+
+### Destroy User
+If you have the `watchtower.acl.user.destroy` permission, when you view the userindex list, you will see a "Delete" button for each user. _(in the following image, the button is coloured red and is the last in the group of buttons)_
+
+![]()
+
+If you click that button, you will need to confirm that you want to delete the user.
+
+![]()
+
+> :hand: **NOTE** If you confirm and delete the user, it is gone. There is no going back.
+
+***
+
+### User Matrix
 The user matrix is the most useful of the user pages provided with Watchtower. It allows you to view all your users and all your roles in one big matrix where you can check off the boxes needed to assign multiple users to multiple roles all at one time. If you have the `watchtower.acl.user.viewmatrix` permission, you will be able to access the user matrix.
 
 ###### Example User Matrix
@@ -33,3 +94,15 @@ Check off the boxes as appropriate and then click the Update button to modify a 
 > :bulb: **Tip** If you look closely, you will see there is a count of Current Roles and Available Roles in parenthesis in the appropriate headers.
 
 ***
+
+### User Search
+
+If you have the `watchtower.acl.user.search` permission, when you view the userindex list, you will see a search box directly below the title with a count of how many records were found.
+
+![]()
+
+It will also list any filter used and, if you have performed a search, a link to clear the filter.
+
+![]()
+
+> :hand: **Note** Searching is not a complicated intensive affair, this is a simple lookup box. This is not a super-duper google style search box. It is a simple string match against the name field.
