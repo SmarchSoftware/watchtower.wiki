@@ -1,9 +1,11 @@
 The Watchtower config file (<yourwebroot>\config\watchtower.php) is meant to give you control over which views to load and provide access to the varying parts of the package. The file itself contains some other miscellaneous options as well.
 
 * [Access Control](#access-control)
-* [Views](#views)
+* [Auth Routes](#authentication-routes)
 * [Dashboard Links](#dashboard-links)
 * [Miscellaneous](#miscellaneous)
+* [Views](#views)
+* [Watchtower Menu](#watchtower-navigation-menu)
 
 ***
 
@@ -44,6 +46,33 @@ By modifying the order they appear in the array *(moving the permissions array f
 > :bulb: **Tip** You can add as many of these dashboard shortcuts as you like just by adding them into the config file. The only caveat is that the 'route' option must be a named route within your application. From a command prompt: <kbd>php artisan route:list</kbd> will show you a list of all your routes with their names to make sure your desired one is available.
 
 ***
+
+### Authentication Routes
+> :hand: **Note** : If you are using your own custom layout, and don't need these route definition files, feel free to ignore this section.
+
+Laravel 5.2 changed the routes that they always used for authentication *(login, logout, register, forgot password and reset password)*.  Whereas in the past, when you went with the automagical Laravel auth methods, all the authentication routes were prefixed with "auth/" in the current version, Laravel has dropped the prefix of "auth/" from its authentication routes.
+
+In an effort to keep with a one install package for laravel, the config file allows you to specify the routes you want to use for authentication. By default Watchtower will try to detect the app's version of Laravel that is running and load the common default authentication routes. You can override these routes if you have your own customized routing scheme.
+
+	
+    |
+    | Laravel 5.1 default:
+    |   /auth/login, /auth/logout and /auth/register
+    |
+    | Laravel 5.2 default:
+    |   /login, /logout and /register
+    |
+    */
+    'auth_routes' => [
+        'login'     => (str_contains( app()->version(), '5.2') ? '' : '/auth').'/login',
+        'logout'    => (str_contains( app()->version(), '5.2') ? '' : '/auth').'/logout',
+        'register'  => (str_contains( app()->version(), '5.2') ? '' : '/auth').'/register',
+    ],
+
+> :bulb: **Tip**  If you do have your own custom layout, and still want to use these route definitions, they are always accessible with Laravel's built-in config getter. For example, <kbd>config( 'watchtower.auth_routes.login' );</kbd> will get return the */auth/login* with laravel 5.1 and just *login* with laravel 5.2
+
+***
+
 
 ### Miscellaneous
 
@@ -106,3 +135,55 @@ For example, if you have a view you already use for your layout that you call in
                 'master' => 'app.layout', // 'watchtower::layouts.master',
 
 If you don't have anything created yet or are happy with the ones provided you don't need to make any changes to this section.
+
+***
+
+### Watchtower Navigation Menu
+:construction: Currently only on branch "feature-nav" which appears stable but still testing :construction:
+
+By default, Watchtower, comes with a layout that contains a navigational menu along the top that contains drop down links to the various areas of the package. This navigation menu is generated from another config file called "watchtower-menu" and you are free to edit it to add your own groups, links or to consolidate multiple groups into one group if you wish.
+
+![Navigation Menu](http://i.imgur.com/4HhlRSx.png)
+
+If you notice from the image, there is an extra "$" icon that contains two links to another admin area of the app. This was created by simply adding the following array to the watchtower-menu config file.
+
+    [
+        'group' => 'Lex',
+        'class' => 'fa fa-usd fa-lg',
+        'links' => [
+            [
+              'title' => 'Add Currency',
+              'class' => 'fa fa-fw fa-plus',
+              'route' => 'lex.create'
+            ],
+            [
+              'title' => 'List Currencies',
+              'class' => 'fa fa-fw fa-th-list',
+              'route' => 'lex.index'
+            ]
+        ]
+    ],
+
+* ***'group'*** is the name of the container to hold the links, and also serves as the title for screen-readers.
+* ***'class'*** are the classes that will be applied to specify which icon appears *(I use font-awesome, you can use the typical bootstrap 'glyphicons' if you prefer)*
+* ***'links'*** is the array to all the different points you want to link to in your app. Each array contained in links will appear as a separate link in the navigation menu. 
+	* *'title'* is the text that will appear for the link
+	* *'class'* are the classes that will be applied to specify which icon appears 
+	* *'route'* is the named route to where you want this link to point
+
+If you wish to add a "separator" between some links, add that as an entry wherever you want the separator to appear. 
+
+###### Separator example : 
+    [
+      'title' => 'List Users',
+      'class' => 'fa fa-fw fa-th-list',
+      'route' => 'watchtower.user.index'
+    ],
+    
+    'separator',
+    
+    [
+      'title' => 'User Matrix',
+      'class' => 'fa fa-fw fa-table',
+      'route' => 'watchtower.user.matrix'
+    ]
