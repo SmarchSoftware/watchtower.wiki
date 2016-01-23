@@ -77,9 +77,11 @@ In an effort to keep with a one install package for laravel, the config file all
 ### Miscellaneous
 
 **Site Title**
+
 This is the text that shows up where you see "Watchtower". If you don't like "Watchtower", you can rename it to whatever suits your needs.
 
 **Default Theme**
+
 Watchtower loads the css for whatever named bootstrap theme from https://www.bootstrapcdn.com/bootswatch/ so you can pick any of the many choices there. Or you can alter the master.layout and load them locally or not at all. Default is for **spacelab**. *(Flatly is also pretty cool for a material look.)*
 
 > :hand: **Note** There is a [View Composer](http://laravel.com/docs/5.1/views#view-composers) registered within the Watchtower Service Provider that sets both the site title and default theme.
@@ -87,9 +89,14 @@ Watchtower loads the css for whatever named bootstrap theme from https://www.boo
 > :exclamation: **Optional** The [View Composer](http://laravel.com/docs/5.1/views#view-composers) also does a check to see if there is a "theme" property under the Auth::user() collection and uses the value from "theme" if one is defined. So if you wish to allow your users the ability to pick their own theme, you can do so. *(You would need to add a field to your users table called "theme" and then probably add a theme option to a profile page where they can choose from a list of available themes.)*
 
 **Pagination**
+
 By default, Watchtower uses a pagination of "15". You can modify that for users, roles, or permissions by changing the values in this configuration section.
 
 > :hand: **Note** Does not apply to matrices.
+
+**Route Prefix**
+
+If you prefer to have your routes hidden behind a "prefix", this is the place to enter it. [Route Prefix Info](https://laravel.com/docs/5.2/routing#route-group-prefixes) For example ```'route_prefix' => 'admin'``` will change your urls to look like <kbd>'http://YOUR_SITE/admin/watchtower/user'</kbd> instead of looking like <kbd>'http://YOUR_SITE/watchtower/user'</kbd>. By default, the route prefix is blank.
 
 ***
 
