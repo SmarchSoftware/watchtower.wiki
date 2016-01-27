@@ -4,6 +4,7 @@ The Watchtower config file (<yourwebroot>\config\watchtower.php) is meant to giv
 * [Auth Routes](#authentication-routes)
 * [Dashboard Links](#dashboard-links)
 * [Miscellaneous](#miscellaneous)
+* [Route Options](#route-options)
 * [Views](#views)
 * [Watchtower Menu](#watchtower-navigation-menu)
 
@@ -195,7 +196,7 @@ If you wish to add a "separator" between some links, add that as an entry wherev
 #### Navigation Grouping & Headers
 It is also possible to group multiple links under one group and to add separating headers inside the dropdown groups. In the image below two previously separate dropdown groups are merged into one "modules" group with a header for each specifying its section.
 
-[Imgur](http://i.imgur.com/Ejr2gDj.png)
+![](http://i.imgur.com/Ejr2gDj.png)
 
 To achieve a header add another link with the special route of "header" like in the following example. This will add the group headers like in the image above. This is the code use to create the drop down group in the image above _(note the links containing the route "header")_.
 
@@ -237,4 +238,29 @@ To achieve a header add another link with the special route of "header" like in 
                 ]
             ]
         ]
-:hand: NOTE : Headers are optional. Your menu will function just fine without any headers.
+> :hand: NOTE : Headers are optional. Your menu will function just fine without any headers.
+
+### Route Options
+Watchtower has a number of defined routes to make it function out of the box. By default these routes are wrapped in a [Route::Group](https://laravel.com/docs/master/routing#route-groups) using the following three config options as defaults.
+
+You are welcome to change these three options to suit your needs.
+
+* *'middleware'* is an array of middlewares you want Watchtower to use. _(By default, Laravel 5.2 uses "web" and Laravel 5.1 uses "auth" but you are free to add others to the array.)_
+* *'prefix'* is a string to prepend on your URI routes
+* *'as'* is a string to use to prepend on the named routes to avoid clashing or to match your existing blade layouts.
+
+An example of the default route options config : 
+
+    'route' => [
+        'prefix'    => '',
+        'as'        => 'watchtower.',
+        'middleware'=> ( str_contains( app()->version(), '5.2') ? ['web'] : ['auth'] )
+    ]
+
+An example of a modified route options config to put all routes behind "admin" in the uri _(http://**YOURSITE**/admin/watchtower)_ and change all the routes to use "office" instead of "watchtower" : 
+
+    'route' => [
+        'prefix'    => 'admin',
+        'as'        => 'office.',
+        'middleware'=> ( str_contains( app()->version(), '5.2') ? ['web'] : ['auth'] )
+    ]
