@@ -146,8 +146,6 @@ If you don't have anything created yet or are happy with the ones provided you d
 ***
 
 ### Watchtower Navigation Menu
-:construction: Currently only on branch "feature-nav" which appears stable but still testing :construction:
-
 By default, Watchtower, comes with a layout that contains a navigational menu along the top that contains drop down links to the various areas of the package. This navigation menu is generated from another config file called "watchtower-menu" and you are free to edit it to add your own groups, links or to consolidate multiple groups into one group if you wish.
 
 ![Navigation Menu](http://i.imgur.com/4HhlRSx.png)
@@ -194,3 +192,49 @@ If you wish to add a "separator" between some links, add that as an entry wherev
       'class' => 'fa fa-fw fa-table',
       'route' => 'watchtower.user.matrix'
     ]
+#### Navigation Grouping & Headers
+It is also possible to group multiple links under one group and to add separating headers inside the dropdown groups. In the image below two previously separate dropdown groups are merged into one "modules" group with a header for each specifying its section.
+
+[Imgur](http://i.imgur.com/Ejr2gDj.png)
+
+To achieve a header add another link with the special route of "header" like in the following example. This will add the group headers like in the image above. This is the code use to create the drop down group in the image above _(note the links containing the route "header")_.
+
+        [
+            'group' => 'Modules',
+            'class' => 'fa fa-gears fa-lg',
+            'links' => [
+                [
+                  'title' => 'Lex Currency',
+                  'class' => 'fa fa-fw fa-usd',
+                  'route' => 'header'
+                ],
+                [
+                  'title' => 'Add Currency',
+                  'class' => 'fa fa-fw fa-plus',
+                  'route' => 'lex.create'
+                ],
+                [
+                  'title' => 'List Currencies',
+                  'class' => 'fa fa-fw fa-th-list',
+                  'route' => 'lex.index'
+                ],
+
+                  'separator',
+                [
+                 'title' => 'Amazo Damage Types',
+                 'class' => 'fa fa-fw fa-hand-rock-o',
+                 'route' => 'header'
+                ],
+                [
+                  'title' => 'Add Damage Type',
+                  'class' => 'fa fa-fw fa-plus',
+                  'route' => 'amazo.create'
+                ],
+                [
+                  'title' => 'List Damage Types',
+                  'class' => 'fa fa-fw fa-th-list',
+                  'route' => 'amazo.index'
+                ]
+            ]
+        ]
+:hand: NOTE : Headers are optional. Your menu will function just fine without any headers.
